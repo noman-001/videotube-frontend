@@ -21,7 +21,7 @@ export default function Register(){
         setSubmitting(true);
 
         try{
-            const formData = new formData();
+            const formData = new FormData();
             formData.append("fullName", fullName);
             formData.append("username", username);
             formData.append("email", email);
@@ -33,6 +33,7 @@ export default function Register(){
             navigate("/login");
         }
         catch(err){
+            console.error("REGISTER ERROR:", err);
             setError(err.response?.data?.message || "Registration failed. Please try again.")
         }
         finally{

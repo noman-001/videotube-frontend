@@ -17,7 +17,7 @@ export const AuthProvider = ({children}) =>{
             setUser(null);
         }
         finally{
-            setLoading(null);
+            setLoading(false);
         }
     };
     fetchCurrentUser();
@@ -29,10 +29,8 @@ export const AuthProvider = ({children}) =>{
         return res.data;
     };
 
-    const register = async(formData)=>{
-        const res = await api.post("/users/register", formData, {
-            headers: {"Content_Type" : "multipart/form-data"},
-        });
+    const register = async (formData) => {
+        const res = await api.post("/users/register", formData);
         return res.data;
     };
 

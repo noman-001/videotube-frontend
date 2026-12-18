@@ -1,4 +1,4 @@
-import {BrowseRouter, Routes, Route, Link} from "react-router-dom";
+import {BrowserRouter, Routes, Route, Link} from "react-router-dom";
 import {AuthProvider, useAuth} from "./context/AuthContext";
 import Login from "./pages/login";
 import Register from "./pages/register";
@@ -48,13 +48,13 @@ function Home(){
 export default function App(){
   return (
     <AuthProvider>
-      <BrowseRouter>
+      <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/login" element={<Login />}/>
           <Route path="/register" element={<Register />}/>
         </Routes>
-      </BrowseRouter>
+      </BrowserRouter>
     </AuthProvider>
   );
 }
