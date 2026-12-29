@@ -7,6 +7,7 @@ import Register from "./pages/register";
 import UploadVideo from "./pages/UploadVideo";
 import WatchVideo from "./pages/WatchVideo";
 import ChannelProfile from "./pages/ChannelProfile";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 
 export default function App(){
@@ -18,7 +19,11 @@ export default function App(){
           <Route path="/" element={<Home/>}/>
           <Route path="/login" element={<Login />}/>
           <Route path="/register" element={<Register />}/>
-          <Route path="/upload" element={<UploadVideo />} />
+          <Route path="/upload" element={
+              <ProtectedRoute>
+              <UploadVideo />
+              </ProtectedRoute>
+            } />
           <Route path="/watch/:videoId" element={<WatchVideo />} />
           <Route path="/channel/:username" element={<ChannelProfile />} />
         </Routes>

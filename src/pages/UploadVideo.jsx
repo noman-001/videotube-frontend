@@ -10,6 +10,7 @@ export default function UploadVideo(){
     const [thumbnail, setThumbnail] = useState(null);
     const [error, setError] = useState("");
     const [uploading, setUploading] = useState(false);
+    const [progress, setProgress] = useState(0);
 
     const {user} = useAuth();
     const navigate = useNavigate();
@@ -22,6 +23,7 @@ export default function UploadVideo(){
             return;
         }
         setUploading(true);
+        setProgress(0);
 
         try{
             const formData = new FormData();
@@ -30,7 +32,15 @@ export default function UploadVideo(){
             formData.append("videoFile", videoFile);
             formData.append("thumbnail", thumbnail);
 
-            await api.post("/videos", formData);
+            await api.post("/videos", formData, {
+                onUploadProgress: (progressEvent) => {
+                    if (!progressEvent.total) return;
+                    const percent = Math.round(
+                        (progressEvent.loaded * 100) / progressEvent.total
+                    );
+                    setProgress(percent);
+                },
+            });
             navigate("/");
         }
         catch(err){
@@ -38,6 +48,7 @@ export default function UploadVideo(){
         }
         finally{
             setUploading(false);
+            setProgress(0);
         }
     };
 
@@ -114,6 +125,25 @@ export default function UploadVideo(){
                             className="w-full text-sm text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white hover:file:bg-zinc-700 cursor-pointer"
                         />
                     </div>
+
+                    {uploading && (
+                        <div className="space-y-1.5">
+                            <div className="flex justify-between text-xs text-zinc-400">
+                                <span>
+                                    {progress < 100
+                                        ? "Uploading to server..."
+                                        : "Processing on Cloudinary..."}
+                                </span>
+                                <span>{progress}%</span>
+                            </div>
+                            <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div
+                                    className="h-full bg-red-600 transition-all duration-150"
+                                    style={{ width: `${progress}%` }}
+                                />
+                            </div>
+                        </div>
+                    )}
 
                     <button
                         type="submit"
