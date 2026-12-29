@@ -1,18 +1,23 @@
 import {useState, useEffect} from "react";
-import {Link} from "react-router-dom";
+import {Link, useSearchParams} from "react-router-dom";
 import api from "../api/axios";
 
 export default function Home(){
     const [videos, setVideos] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("query") || "";
 
     useEffect(()=>{
         const fetchVideos = async()=>{
             try{
-                const res = await api.get("/videos");
+                const url = query
+                    ? `/videos?query=${encodeURIComponent(query)}`
+                    : "/videos";
+                const res = await api.get(url);
                 const payload = res.data?.data;
-                setVideos(Array.isArray(payload)?payload:payload?.docs || []);
+                setVideos(Array.isArray(payload) ? payload : payload?.docs || []);
             }
             catch(err){
                 setError(err.response?.data?.message || "Failed to load videos.");
@@ -22,7 +27,7 @@ export default function Home(){
             }
         };
         fetchVideos();
-    },[]);
+    },[query]);
 
     // format video duration
     const formatDuration = (seconds)=>{

@@ -1,13 +1,24 @@
+import { useState } from "react";
 import {Link, useNavigate} from "react-router-dom";
 import {useAuth} from "../context/AuthContext";
 
 export default function Navbar(){
     const {user, logout} = useAuth();
     const navigate = useNavigate();
+    const [query, setQuery] = useState("");
 
     const handleLogout = async()=>{
         await logout();
         navigate("/login");
+    };
+    const handleSearch = (e) => {
+        e.preventDefault();
+        const trimmed = query.trim();
+        if (trimmed) {
+            navigate(`/?query=${encodeURIComponent(trimmed)}`);
+        } else {
+            navigate("/");
+        }
     };
 
     return(
@@ -17,6 +28,23 @@ export default function Navbar(){
                 <span className="px-2 py-0.5 rounded bg-red-600 text-sm">▶</span>
                 VideoTube
             </Link>
+
+            {/* Search Bar */}
+            <form onSubmit={handleSearch} className="flex-1 max-w-md flex">
+                <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search videos..."
+                    className="w-full px-4 py-1.5 rounded-l-full bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-red-500"
+                />
+                <button
+                    type="submit"
+                    className="px-4 py-1.5 rounded-r-full bg-zinc-800 hover:bg-zinc-700 border border-l-0 border-zinc-700 text-sm text-zinc-200 cursor-pointer transition"
+                >
+                    Search
+                </button>
+            </form>
 
             {/* Right side */}
             <div className="flex items-center gap-4">
