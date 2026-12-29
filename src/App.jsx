@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Register from "./pages/register";
 import UploadVideo from "./pages/UploadVideo";
 import WatchVideo from "./pages/WatchVideo";
+import ChannelProfile from "./pages/ChannelProfile";
 
 
 export default function App(){
@@ -19,6 +20,7 @@ export default function App(){
           <Route path="/register" element={<Register />}/>
           <Route path="/upload" element={<UploadVideo />} />
           <Route path="/watch/:videoId" element={<WatchVideo />} />
+          <Route path="/channel/:username" element={<ChannelProfile />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

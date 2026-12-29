@@ -28,11 +28,13 @@ export default function Navbar(){
                         >
                             + Upload
                         </Link>
-                        <img
-                            src={user.avatar}
-                            alt={user.username}
-                            className="w-9 h-9 rounded-full object-cover border border-zinc-700"
-                        />
+                        <Link to={`/channel/${user.username}`}>
+                            <img
+                                src={user.avatar}
+                                alt={user.username}
+                                    className="w-9 h-9 rounded-full object-cover border border-zinc-700"
+                            />
+                        </Link>
                         <button
                             onClick={handleLogout}
                             className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-sm font-medium text-white cursor-pointer transition"
