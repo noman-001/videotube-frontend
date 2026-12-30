@@ -3,7 +3,7 @@ import {AuthProvider} from "./context/AuthContext";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 import Navbar from "./components/Navbar";
-import Register from "./pages/register";
+import Register from "./pages/Register";
 import UploadVideo from "./pages/UploadVideo";
 import WatchVideo from "./pages/WatchVideo";
 import ChannelProfile from "./pages/ChannelProfile";
