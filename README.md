@@ -1,16 +1,69 @@
-# React + Vite
+# 🎬 VideoTube — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive video-sharing web application built with **React**, **Vite**, and **Tailwind CSS**, inspired by YouTube.
 
-Currently, two official plugins are available:
+### 🔗 Quick Links
+- **Live Demo:** [https://videotube-frontend-self.vercel.app](https://videotube-frontend-self.vercel.app)
+- **Backend Repository:** [videotube-backend](https://github.com/noman-001/videotube-backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
+- **Authentication:** User registration (with avatar & cover image upload), login, logout, and persistent sessions.
+- **Protected Routes:** Secure routing for authenticated user actions and pages.
+- **Video Browsing & Playback:** Clean dark-themed feed and video viewing experience.
+- **Responsive Design:** Styled with Tailwind CSS for both desktop and mobile viewports.
+- **API Integration:** Configured with Axios to communicate with the deployed Node.js/Express REST API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
+- **Framework:** React (with Vite)
+- **Styling:** Tailwind CSS (`@tailwindcss/vite`)
+- **Routing:** React Router DOM
+- **HTTP Client:** Axios
+- **Deployment:** Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🚀 Local Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/noman-001/videotube-frontend.git
+   cd videotube-frontend
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**
+   Create a `.env` file in the root directory and add your backend API base URL:
+   ```env
+   VITE_API_BASE_URL=http://localhost:8000/api/v1
+   ```
+   *(For production on Vercel, set `VITE_API_BASE_URL` to your deployed Render backend URL.)*
+
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 📌 Note on Cold Starts
+The backend is hosted on Render's free tier, so the very first API request after a period of inactivity may take ~30–50 seconds to wake up.
+
+---
+
+## 👤 Author
+- **Mohd Noman** — [@noman-001](https://github.com/noman-001)
+
+
